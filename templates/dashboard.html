@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Office Maintenance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-lg shadow-md p-6">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-blue-600">🛠️ Smart Building Maintenance Dashboard</h1>
+            <a href="/add" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 font-medium shadow-md transition">+ เพิ่มใบแจ้งซ่อม</a>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-200">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="py-3 px-4 text-left">รหัสแจ้งซ่อม</th>
+                        <th class="py-3 px-4 text-left">อุปกรณ์ (ห้อง)</th>
+                        <th class="py-3 px-4 text-left">ผู้แจ้ง</th>
+                        <th class="py-3 px-4 text-left">ปัญหาที่พบ</th>
+                        <th class="py-3 px-4 text-left">วันที่แจ้ง</th>
+                        <th class="py-3 px-4 text-left">สถานะ</th>
+                        <th class="py-3 px-4 text-center">จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    {% for req in requests %}
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="py-3 px-4">#{{ req.Request_ID }}</td>
+                        <td class="py-3 px-4 font-semibold">{{ req.Asset_Name }} <span class="text-sm text-gray-500">(ห้อง {{ req.Room_Number }})</span></td>
+                        <td class="py-3 px-4">{{ req.Emp_Name }}</td>
+                        <td class="py-3 px-4">{{ req.Issue_Description }}</td>
+                        <td class="py-3 px-4">{{ req.Request_Date }}</td>
+                        <td class="py-3 px-4">
+                            {% if req.Status == 'Pending' %}
+                                <span class="bg-yellow-200 text-yellow-800 py-1 px-3 rounded-full text-xs">รอดำเนินการ</span>
+                            {% else %}
+                                <span class="bg-green-200 text-green-800 py-1 px-3 rounded-full text-xs">ซ่อมเสร็จแล้ว</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3 px-4 text-center space-x-2">
+                            {% if req.Status == 'Pending' %}
+                                <a href="/complete/{{ req.Request_ID }}" class="text-sm bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 shadow">✔️ เสร็จสิ้น</a>
+                            {% endif %}
+                            <a href="/delete/{{ req.Request_ID }}" onclick="return confirm('แน่ใจหรือไม่ว่าต้องการลบรายการนี้?');" class="text-sm bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 shadow">🗑️ ลบ</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+
+</body>
+</html>

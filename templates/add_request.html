@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มใบแจ้งซ่อมใหม่</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold text-blue-600 mb-6">➕ เพิ่มใบแจ้งซ่อมใหม่</h2>
+        
+        <form action="/add" method="POST" class="space-y-5">
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">เลือกอุปกรณ์ที่พบปัญหา</label>
+                <select name="asset_id" required class="w-full border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">-- กรุณาเลือกอุปกรณ์ --</option>
+                    {% for a in assets %}
+                        <option value="{{ a.Asset_ID }}">{{ a.Asset_Name }} (ห้อง {{ a.Room_Number }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">ชื่อผู้แจ้งซ่อม</label>
+                <select name="emp_id" required class="w-full border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">-- กรุณาเลือกชื่อพนักงาน --</option>
+                    {% for e in employees %}
+                        <option value="{{ e.Emp_ID }}">{{ e.Emp_Name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">รายละเอียดปัญหาที่พบ</label>
+                <textarea name="issue_description" required rows="3" class="w-full border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="เช่น แอร์ไม่เย็น, เครื่องพริ้นเตอร์กระดาษติด..."></textarea>
+            </div>
+
+            <div class="flex space-x-4 pt-4">
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium shadow-md">บันทึกแจ้งซ่อม</button>
+                <a href="/" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 font-medium">ยกเลิก</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
